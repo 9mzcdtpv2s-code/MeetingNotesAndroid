@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.MeetingNotes" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorPrimaryDark">@color/brand_primary_dark</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSurface">@color/bg_card</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="android:colorBackground">@color/bg_screen</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@color/bg_card</item>
+        <item name="android:windowLightStatusBar" tools:targetApi="m">true</item>
+        <item name="android:navigationBarColor">@color/bg_card</item>
+    </style>
+
+    <!--
+      注意：不要把这个样式命名为 Widget.Material3.Toolbar。
+      那会和 Material 库自带的同名样式冲突，编译时报 "style not found"。
+    -->
+    <style name="Widget.MeetingNotes.ToolbarBase" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/bg_card</item>
+        <item name="titleTextColor">@color/text_primary</item>
+        <item name="subtitleTextColor">@color/text_secondary</item>
+    </style>
+
+    <style name="TextAppearance.MeetingNotes.Status" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textColor">@color/text_secondary</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <!-- 时间轴里的时间戳 -->
+    <style name="TextAppearance.MeetingNotes.Stamp" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textColor">@color/brand_primary</item>
+        <item name="android:fontFamily">monospace</item>
+    </style>
+
+    <style name="TextAppearance.MeetingNotes.Segment" parent="TextAppearance.Material3.BodyLarge">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:lineSpacingMultiplier">1.35</item>
+    </style>
+</resources>

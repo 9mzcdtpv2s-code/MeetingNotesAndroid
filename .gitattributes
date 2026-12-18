@@ -1,0 +1,17 @@
+# 统一换行符，避免 Windows 与 macOS/Linux 互相 checkout 时产生整文件 diff
+* text=auto eol=lf
+
+# 脚本按平台保留各自换行
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+*.sh  text eol=lf
+
+# 二进制文件不做换行转换
+*.so     binary
+*.onnx   binary
+*.jar    binary
+*.apk    binary
+*.aab    binary
+*.png    binary
+*.webp   binary
+*.wav    binary

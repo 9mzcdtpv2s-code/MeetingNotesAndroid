@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- 录音：既给系统语音识别用，也给 WAV 存档用 -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- 调用 DeepSeek 生成纪要 -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      前台服务：让转写在息屏/切后台时继续跑。
+      Android 14 起必须声明 FOREGROUND_SERVICE_MICROPHONE，否则 startForeground(..., MICROPHONE) 直接抛异常。
+    -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <!-- Android 13+ 显示常驻通知需要用户授权；被拒也能跑，只是通知不可见 -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <!--
+      申请"忽略电池优化"白名单。
+      没有它，国产 ROM 的省电策略会在息屏后冻结应用，转写静默中断。
+      注意：Google Play 对这个权限有额外审核要求，侧载/内部使用不受影响。
+    -->
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+
+    <!--
+      Android 11+ 的包可见性：不声明这一段，SpeechRecognizer.isRecognitionAvailable()
+      在某些机型上会返回 false，系统选择器也弹不出来。
+    -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.action.RECOGNIZE_SPEECH" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".App"
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:requestLegacyExternalStorage="false"
+        android:theme="@style/Theme.MeetingNotes">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTop"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:label="@string/settings_title"
+            android:parentActivityName=".MainActivity" />
+
+        <!--
+          stopWithTask=false：用户从最近任务里划掉 App 时，正在进行的会议转写不要跟着死。
+          这正好是用户最想要的默认行为——误划一下不该丢掉整场会议。
+        -->
+        <service
+            android:name=".service.RecorderService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="microphone"
+            android:stopWithTask="false" />
+
+    </application>
+
+</manifest>

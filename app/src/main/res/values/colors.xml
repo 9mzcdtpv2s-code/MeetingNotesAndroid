@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 主色沿用 DeepSeek 的蓝紫调 -->
+    <color name="brand_primary">#4D6BFE</color>
+    <color name="brand_primary_dark">#3A52CC</color>
+    <color name="brand_container">#E4E9FF</color>
+
+    <color name="bg_screen">#FFFFFFFF</color>
+    <color name="bg_surface">#FFF7F8FC</color>
+    <color name="bg_card">#FFFFFFFF</color>
+
+    <color name="text_primary">#FF14161F</color>
+    <color name="text_secondary">#FF5B6070</color>
+    <color name="text_hint">#FF9AA0B0</color>
+
+    <color name="divider">#FFE6E8F0</color>
+    <color name="recording_red">#FFE5484D</color>
+    <color name="ok_green">#FF2FA36B</color>
+
+    <!-- 警告提示条（电池优化） -->
+    <color name="warn_bg">#FFFFF6E5</color>
+    <color name="warn_border">#FFF0D9A8</color>
+    <color name="warn_text">#FF7A5210</color>
+
+    <color name="white">#FFFFFFFF</color>
+    <color name="black">#FF000000</color>
+</resources>

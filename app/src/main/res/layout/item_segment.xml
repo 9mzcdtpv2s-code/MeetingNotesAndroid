@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp">
+
+    <!-- 时间戳可点：点它才进编辑菜单，这样正文还能长按选中复制 -->
+    <TextView
+        android:id="@+id/tvStamp"
+        style="@style/TextAppearance.MeetingNotes.Stamp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="?attr/selectableItemBackground"
+        android:paddingHorizontal="6dp"
+        android:paddingVertical="2dp"
+        android:text="00:00"
+        android:textColor="@color/brand_primary" />
+
+    <TextView
+        android:id="@+id/tvText"
+        style="@style/TextAppearance.MeetingNotes.Segment"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textIsSelectable="true"
+        tools:text="那我们看一下下个季度的排期" />
+
+</LinearLayout>

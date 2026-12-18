@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">会议记录</string>
+    <string name="settings_title">设置</string>
+
+    <!-- 主界面 -->
+    <string name="toolbar_subtitle">系统语音识别 · 实时转写</string>
+    <string name="btn_start_listen">开始转写</string>
+    <string name="btn_stop_listen">停止</string>
+    <string name="btn_record_archive">同时存录音</string>
+    <string name="btn_minutes">生成纪要</string>
+    <string name="btn_export">导出</string>
+    <string name="btn_clear">清空</string>
+    <string name="btn_settings">设置</string>
+    <string name="btn_history">历史会议</string>
+    <string name="btn_transcribe_file">转写录音</string>
+
+    <string name="status_idle">未开始</string>
+    <string name="status_listening">正在聆听…</string>
+    <string name="status_restarting">识别引擎重启中…</string>
+    <string name="status_recording">录音存档中</string>
+    <string name="status_paused">已停止</string>
+
+    <string name="hint_transcript">点击「开始转写」，把手机放在会议桌中间。\n\n建议：安静环境 + 距离说话人 1~2 米，识别准确率差别很大。</string>
+
+    <!-- 设置界面 -->
+    <string name="settings_api_key">DeepSeek API Key</string>
+    <string name="settings_api_key_hint">sk-…（只存在本机，不会上传到别处）</string>
+    <string name="settings_model">模型</string>
+    <string name="settings_language">识别语言</string>
+    <string name="settings_engine">识别引擎</string>
+    <string name="settings_engine_hint">教室、会议室等大空间建议选「离线引擎」：不依赖手机厂商、不需要网络，识别更稳。首次切换后会自动加载内置模型（约 200MB）。</string>
+    <string name="settings_save">保存</string>
+    <string name="settings_test">测试连接</string>
+    <string name="settings_note">「系统引擎」用的是手机自带的语音识别服务（免费、不需要 Key）；「离线引擎」是内置的 sherpa-onnx 中英双语模型，全离线、无次数限制。\nDeepSeek Key 只用于「生成纪要」这一步，不填也能正常转写和导出。</string>
+
+    <!-- 提示 -->
+    <string name="toast_need_permission">需要麦克风权限才能转写</string>
+    <string name="toast_no_recognizer">这台设备没有可用的语音识别服务，请在系统设置里安装/启用「语音服务」</string>
+    <string name="toast_need_api_key">请先在设置里填入 DeepSeek API Key</string>
+    <string name="toast_copied">已复制到剪贴板</string>
+    <string name="toast_exported">已导出到：%1$s</string>
+
+    <string name="dlg_clear_title">清空转写内容？</string>
+    <string name="dlg_clear_msg">当前时间轴上的文字会被删除，已导出的文件不受影响。</string>
+    <string name="dlg_export_title">导出格式</string>
+    <string-array name="export_formats">
+        <item>纯文本（带时间戳）</item>
+        <item>Markdown 纪要</item>
+        <item>SRT 字幕</item>
+    </string-array>
+
+    <!-- 会后转写：录音文件 -> 文字 -->
+    <string name="dlg_transcribe_title">选择要转写的录音</string>
+    <string name="dlg_transcribe_empty_title">还没有录音存档</string>
+    <string name="dlg_transcribe_empty_msg">「转写录音」处理的是本 App 录下的 WAV 文件。\n\n下次开会时点「同时存录音」，结束后就能在这里把它转成文字。</string>
+    <string name="dlg_transcribe_unsupported_title">这台设备不支持直接转写录音文件</string>
+    <string name="dlg_transcribe_unsupported_msg">手机内直接转写录音需要 Android 13（API 33）及以上，且系统提供语音识别服务。\n\n替代方案：录音文件在 Android/data/com.dsh.meetingnotes/files/recordings/，可拷到电脑用讯飞 / 阿里云 / Whisper 转写。</string>
+    <string name="transcribe_status_prepare">正在准备转写录音…</string>
+    <string name="transcribe_status_progress">转写录音中 %1$d/%2$d</string>
+    <string name="transcribe_status_done">录音转写完成（%1$d 段）</string>
+    <string name="toast_transcribe_busy">正在转写录音，稍等片刻</string>
+    <string name="toast_transcribe_archive_busy">请先停止当前会议（转写或录音），再转写录音文件</string>
+    <string name="toast_transcribe_done">转写完成，共 %1$d 段</string>
+
+    <string name="notification_channel_name">会议转写进行中</string>
+    <string name="notification_title">正在记录会议</string>
+    <string name="notification_text">点此回到界面；息屏后转写继续</string>
+
+    <!-- 电池优化引导 -->
+    <string name="battery_card_title">⚠️ 建议先关掉电池优化</string>
+    <string name="battery_card_body">系统可能在息屏后冻结本应用，导致转写中途悄悄断掉。点这里设置，一分钟搞定。</string>
+    <string name="battery_card_action">点此设置 ›</string>
+    <string name="battery_dlg_title">让转写不被系统掐断</string>
+    <string name="battery_btn_allow">忽略电池优化</string>
+    <string name="battery_btn_oem">厂商后台管理</string>
+    <string name="battery_done">已设置完成</string>
+    <string name="battery_ok_toast">已加入白名单，息屏后转写不会被冻结</string>
+    <string name="settings_battery">电池优化设置</string>
+    <string name="settings_battery_summary">点这里再次引导设置</string>
+</resources>

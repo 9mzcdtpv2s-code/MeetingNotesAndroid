@@ -1,0 +1,49 @@
+NOTICE
+======
+
+MeetingNotesAndroid（会议记录 App）
+Copyright (c) 2026 9mzcdtpv2s-code
+
+本工程整体以 MIT 许可证发布，全文见 LICENSE。
+本工程包含或依赖的第三方组件、模型与二进制文件如下，其版权归各自作者所有。
+再分发本工程（或其衍生 APK）时，请一并保留本文件与对应许可证。
+
+--------------------------------------------------------------------------------
+1. sherpa-onnx（k2-fsa）— Apache-2.0
+   https://github.com/k2-fsa/sherpa-onnx
+   - app/src/main/java/com/k2fsa/sherpa/onnx/   官方 Kotlin API 源码（22 个 .kt 文件）
+   - app/src/main/jniLibs/*/libsherpa-onnx-*.so 预编译原生库（sherpa-onnx v1.13.8）
+
+2. ONNX Runtime（Microsoft）— MIT
+   https://github.com/microsoft/onnxruntime
+   - app/src/main/jniLibs/*/libonnxruntime.so
+
+3. 流式语音识别模型 sherpa-onnx-streaming-zipformer-zh-int8-2025-06-30 — Apache-2.0
+   https://github.com/k2-fsa/sherpa-onnx/releases/tag/asr-models
+   - app/src/main/assets/sherpa-onnx-streaming-zipformer-zh-int8-2025-06-30/
+   - 由 icefall（Apache-2.0）训练，原始模型：
+     https://huggingface.co/yuekai/icefall-asr-multi-zh-hans-zipformer-large
+   - int8 量化版本，encoder 153.7MB + decoder + joiner + tokens
+
+4. AndroidX（core-ktx / appcompat / activity-ktx / lifecycle-* / recyclerview /
+   constraintlayout / room）— Apache-2.0
+   https://developer.android.com/jetpack/androidx
+
+5. Material Components for Android — Apache-2.0
+   https://github.com/material-components/material-components-android
+
+6. OkHttp — Apache-2.0
+   https://github.com/square/okhttp
+
+7. Gson — Apache-2.0
+   https://github.com/google/gson
+
+8. Kotlin 标准库 / kotlinx.coroutines — Apache-2.0
+   https://github.com/JetBrains/kotlin
+
+--------------------------------------------------------------------------------
+说明：
+- DeepSeek API 仅通过 HTTPS 调用（https://api.deepseek.com），工程内不包含其 SDK、
+  模型权重或密钥。DeepSeek 的服务条款见 https://platform.deepseek.com。
+- Apache-2.0 全文：https://www.apache.org/licenses/LICENSE-2.0
+- MIT 全文：见本工程 LICENSE 文件。

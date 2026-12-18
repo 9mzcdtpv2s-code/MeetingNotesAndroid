@@ -1,0 +1,5 @@
+# 复制为 local.properties 后按本机路径修改（local.properties 已加入 .gitignore，不入库）
+# Windows 路径注意转义反斜杠或使用正斜杠
+sdk.dir=C\:\\Users\\<你的用户名>\\AppData\\Local\\Android\\Sdk
+# macOS/Linux 示例：
+# sdk.dir=/Users/<你的用户名>/Library/Android/sdk

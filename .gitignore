@@ -1,0 +1,39 @@
+# ---------- Gradle ----------
+.gradle/
+build/
+app/build/
+.kotlin/
+
+# ---------- 本机配置（含 SDK 路径，每台机器不同；模板见 local.properties.example）----------
+local.properties
+
+# ---------- IDE ----------
+.idea/
+*.iml
+captures/
+.navigation/
+.externalNativeBuild/
+.cxx/
+
+# ---------- 本地分发包：APK 不入库，发版走 GitHub Release 附件 ----------
+dist/
+*.apk
+*.aab
+
+# ---------- 签名文件（绝不能提交）----------
+*.jks
+*.keystore
+keystore.properties
+
+# ---------- 其他 ----------
+*.hprof
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+
+# ---------- 离线模型（encoder.int8.onnx 153.7MB，超出 GitHub 单文件 100MB 上限）----------
+# 模型不进 git：作为 GitHub Release 附件分发。克隆后跑 tools/fetch-model.ps1（或 .sh）下载。
+# 见 README 第 4 节。
+app/src/main/assets/sherpa-onnx-streaming-zipformer-zh-int8-2025-06-30/
