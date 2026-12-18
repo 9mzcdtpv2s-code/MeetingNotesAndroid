@@ -1,7 +1,7 @@
 # 会议记录 App（Android）
 
 > **English TL;DR** — An offline-first Android meeting transcriber. On-device streaming
-> Chinese/English ASR (sherpa-onnx Zipformer, int8) or the phone's built-in recognizer,
+> Chinese ASR (sherpa-onnx Zipformer, int8) or the phone's built-in recognizer,
 > Room-backed local transcript with an editable timeline, three export formats, and
 > optional DeepSeek polishing into meeting minutes. Kotlin, no analytics, no cloud audio
 > upload: the bundled engine transcribes fully on-device (the system recognizer may use the
@@ -45,7 +45,7 @@
 **v1.5 新增（教室远场优化）**：
 
 - 🧠 **内置 sherpa-onnx 离线识别引擎**（设置 →「识别引擎」可选，默认仍为系统引擎）：
-  把 k2-fsa 开源的**中英双语流式模型**（Zipformer Transducer，int8 量化，encoder 约 154MB）直接打进 APK。
+  把 k2-fsa 开源的**纯中文流式模型**（2025 Zipformer Transducer，int8 量化，encoder 约 154MB）直接打进 APK。
   教室、会议室等大空间里，识别不再依赖手机厂商的语音服务 —— **全离线、免费、无次数限制**，
   实时转写和录音文件转写都走这个模型（录音文件转写也因此不再要求 Android 13）。
   ⚠️ 注意：App 体积从约 7MB 增加到约 183MB；首次切到离线引擎需要几秒钟解压内置模型。
@@ -59,6 +59,7 @@
   `stop()` 先把 `running` 置 false → `join()` 识别线程（≤1.5s）→ 最后才 `release()`。
 - 🎚️ **远场增益 2.2×**：改为 `VOICE_RECOGNITION` 音源 + 软件增益，教室后排说话也能触发识别。
 - ⏱️ **秒表独立刷新**：录音计时与转写渲染解耦，每秒刷新，不再随识别结果跳。
+- 🔁 **离线模型升级**：换成 2025 纯中文 Zipformer（`sherpa-onnx-streaming-zipformer-zh-int8-2025-06-30`，int8），替代旧 2023 中英双语模型，普通话识别更准。
 
 ---
 
@@ -305,7 +306,7 @@ App 检测到没进白名单时，会在时间轴上方显示一条橙色提示�
 - **手机别放桌上远离人**，也别用手捂着——麦克风在底部。
 - **支持蓝牙麦克风/领夹麦**。系统识别走的是默认输入设备，连上蓝牙麦后识别和录音都会用蓝牙麦，远距离会议效果明显更好。
 - **语言设置要对**。设置里选了"普通话（简体）"就别说英文术语，混说会掉字。
-  （sherpa 离线引擎是中英双语模型，中英混说更稳。）
+  （sherpa 离线引擎是纯中文模型，普通话识别更稳；夹杂英文术语时建议改用系统引擎。）
 
 ---
 
@@ -355,7 +356,7 @@ app/src/main/java/com/dsh/meetingnotes/
 # sherpa-onnx（v1.13.8，第三方，位于 app/src/main/java/com/k2fsa/）
 com/k2fsa/sherpa/onnx/          官方 Kotlin API 22 个源文件（纯 JNI 封装，无三方依赖）
 app/src/main/jniLibs/           arm64-v8a + armeabi-v7a 的 libonnxruntime.so / libsherpa-onnx-jni.so
-app/src/main/assets/…/           中英双语流式模型（encoder/decoder/joiner int8 + tokens，约 154MB）
+app/src/main/assets/…/           纯中文流式模型（encoder/decoder/joiner int8 + tokens，约 154MB）
 
 tools/
 ├── verify_project.py            静态校验器（不依赖 JDK/SDK，见第 4 节）
@@ -407,7 +408,7 @@ App 启动时会查 `endedAt IS NULL` 的会话。如果找到，说明上次是
 
 | 限制 | 原因 | 能不能解决 |
 |---|---|---|
-| 系统引擎准确率取决于手机厂商 | 系统 `SpeechRecognizer` 调的是厂商服务，各家水平差异明显 | ✅ v1.5 已内置 sherpa-onnx 离线引擎，设置里可切换（中英双语，全离线） |
+| 系统引擎准确率取决于手机厂商 | 系统 `SpeechRecognizer` 调的是厂商服务，各家水平差异明显 | ✅ v1.5 已内置 sherpa-onnx 离线引擎，设置里可切换（纯中文，全离线） |
 | App 体积大（约 183MB） | 内置了 154MB 离线模型，离线能力与体积不可兼得 | 不需要离线引擎可不装本版本；模型已 int8 量化到最小 |
 | 录音和识别同时开，部分机型会失败 | 两个组件同时占用麦克风 | 已在代码里做了检测和降级（录音失败不影响转写） |
 | 无法区分说话人 | 引擎不提供声纹信息 | 需接讯飞/阿里的"说话人分离"接口 |

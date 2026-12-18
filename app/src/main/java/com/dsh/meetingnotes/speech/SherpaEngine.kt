@@ -25,7 +25,7 @@ import kotlin.math.sqrt
  * sherpa-onnx 离线识别引擎（k2-fsa，v1.13.8 对应 JNI）。
  *
  * 解决什么：系统 SpeechRecognizer 的质量完全取决于手机厂商的语音服务，
- * 在教室这种远场大空间里往往很差。sherpa-onnx 的中英双语流式模型
+ * 在教室这种远场大空间里往往很差。sherpa-onnx 的纯中文流式模型
  * （Zipformer Transducer，int8 量化）是内置在 App 里的，不依赖厂商、
  * 不联网、不要钱，实时转写和录音文件转写共用同一个模型。
  *
@@ -60,7 +60,7 @@ class SherpaEngine(
     private var thread: Thread? = null
     private var recognizer: OnlineRecognizer? = null
 
-    /** 中英双语模型固定，无需按语言配置；热词等后续可扩展 */
+    /** 纯中文模型固定，无需按语言配置；热词等后续可扩展 */
     fun configure(languageTag: String, preferOffline: Boolean) = Unit
 
     /** 启动实时识别。模型加载在后台线程做，界面先显示"加载中"。 */
