@@ -29,7 +29,7 @@
     <string name="settings_model">模型</string>
     <string name="settings_language">识别语言</string>
     <string name="settings_engine">识别引擎</string>
-    <string name="settings_engine_hint">教室、会议室等大空间建议选「离线引擎」：不依赖手机厂商、不需要网络，识别更稳。首次切换后会自动加载内置模型（约 200MB）。</string>
+    <string name="settings_engine_hint">教室、会议室等大空间建议选「离线引擎」：不依赖手机厂商、不需要网络，识别更稳。首次切换后会自动加载内置模型（约 160MB）。</string>
     <string name="settings_save">保存</string>
     <string name="settings_test">测试连接</string>
     <string name="settings_note">「系统引擎」用的是手机自带的语音识别服务（免费、不需要 Key）；「离线引擎」是内置的 sherpa-onnx 纯中文模型，全离线、无次数限制。\nDeepSeek Key 只用于「生成纪要」这一步，不填也能正常转写和导出。</string>
